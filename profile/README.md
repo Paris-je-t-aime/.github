@@ -7,14 +7,14 @@ Nous construisons les outils qui rendent l'offre touristique parisienne plus fac
 
 ---
 
-## L'agenda des sorties à Paris, en accès libre
+## L'agenda des sorties à Paris
 
-Chaque nuit, notre pipeline collecte les événements parisiens depuis plusieurs sources, supprime les doublons, les note, les réécrit et les traduit. Le résultat alimente notre agenda et est ouvert à tous :
+Chaque nuit, notre pipeline collecte les événements parisiens depuis plusieurs sources, supprime les doublons, les note, les réécrit et les traduit. Le résultat alimente notre agenda et se consulte de deux façons :
 
-| Service | Adresse | Pour qui |
-|---|---|---|
-| **API REST** | [`api.parisjetaime.com`](https://api.parisjetaime.com/docs) (documentation interactive sur `/docs`) | Sites, applications, ChatGPT Actions, Gemini Function Calling |
-| **Serveur MCP** | `https://mcp.parisjetaime.com/mcp` | Claude et tout assistant compatible [Model Context Protocol](https://modelcontextprotocol.io) |
+| Service | Adresse | Pour qui | Accès |
+|---|---|---|---|
+| **API REST** | [`api.parisjetaime.com`](https://api.parisjetaime.com/docs) (documentation interactive sur `/docs`) | Sites, applications, ChatGPT Actions, Gemini Function Calling | Libre, sans clé |
+| **Serveur MCP** | `https://mcp.parisjetaime.com/mcp` | Claude et tout assistant compatible [Model Context Protocol](https://modelcontextprotocol.io) | Sur clé, remise par Paris je t'aime |
 
 On peut y chercher des expositions, concerts, spectacles, festivals, événements sportifs, salons ou sorties de nuit, et filtrer par date, arrondissement ou gratuité. Les fiches sont disponibles en français et en anglais (`lang=en`).
 
@@ -24,15 +24,15 @@ On peut y chercher des expositions, concerts, spectacles, festivals, événement
 curl "https://api.parisjetaime.com/events?category=expositions&free_only=true&limit=5"
 ```
 
-**Ajouter le serveur MCP à Claude Code**
+> L'API est gratuite et ne demande pas de clé. Merci de rester sous **30 requêtes par minute**.
+
+**Ajouter le serveur MCP à Claude Code**, avec la clé remise par Paris je t'aime
 
 ```bash
-claude mcp add --transport http paris-je-t-aime https://mcp.parisjetaime.com/mcp
+claude mcp add --transport http paris-je-t-aime https://mcp.parisjetaime.com/mcp --header "Authorization: Bearer <clé>"
 ```
 
-Dans Claude (web ou desktop) : *Paramètres → Connecteurs → Ajouter un connecteur personnalisé*, puis coller l'adresse ci-dessus.
-
-> L'accès est gratuit et ne demande pas de clé. Merci de rester sous **30 requêtes par minute**.
+Sans clé valable, le serveur répond `401`.
 
 ---
 
@@ -53,11 +53,11 @@ Ces outils sont internes, leurs dépôts sont privés.
 
 We are the digital & data team of **Paris je t'aime, the Paris Convention and Visitors Bureau**.
 
-Our events pipeline collects, deduplicates, scores, rewrites and translates Parisian events every night. The results are open to everyone, free of charge and without an API key:
+Our events pipeline collects, deduplicates, scores, rewrites and translates Parisian events every night. The results can be reached in two ways:
 
-- **REST API**: [`api.parisjetaime.com`](https://api.parisjetaime.com/docs), interactive docs at `/docs`
-- **MCP server**: `https://mcp.parisjetaime.com/mcp`, for Claude and any MCP-compatible assistant
+- **REST API**: [`api.parisjetaime.com`](https://api.parisjetaime.com/docs), interactive docs at `/docs`. Open to everyone, free of charge and without an API key; please stay under 30 requests per minute.
+- **MCP server**: `https://mcp.parisjetaime.com/mcp`, for Claude and any MCP-compatible assistant. It requires a key issued by Paris je t'aime, sent in the `Authorization: Bearer <key>` header; without a valid key, it answers `401`.
 
-Add `lang=en` to get English listings. Please stay under 30 requests per minute.
+Add `lang=en` to get English listings.
 
 </details>
